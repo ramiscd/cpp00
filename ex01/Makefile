@@ -1,23 +1,23 @@
-# Nome do executável ("dê um nome relevante", pede o subject)
+# Name of the executable (the subject asks for a "relevant name")
 NAME		= phonebook
 
-# Compilador e flags exigidos pelo subject
+# Compiler and flags required by the subject
 CXX			= c++
 CXXFLAGS	= -Wall -Wextra -Werror -std=c++98
 
-# Fontes, objetos e cabeçalhos
+# Sources, objects and headers
 SRCS		= main.cpp Contact.cpp PhoneBook.cpp
 OBJS		= $(SRCS:.cpp=.o)
 HEADERS		= Contact.hpp PhoneBook.hpp
 
-# Regra padrão
+# Default rule
 all: $(NAME)
 
-# Liga os objetos e gera o executável (sem relink se nada mudou)
+# Links the objects and produces the executable (no relink if nothing changed)
 $(NAME): $(OBJS)
 	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
 
-# Compila cada .cpp em .o; recompila também se algum .hpp mudar
+# Compiles each .cpp into a .o; also recompiles if any .hpp changes
 %.o: %.cpp $(HEADERS)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 

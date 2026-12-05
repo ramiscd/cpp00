@@ -1,25 +1,26 @@
-#include <iostream>	// para usar std::cout, std::cin e std::endl
-#include <string>	// para usar std::string e std::getline
+#include <iostream>	// for std::cout, std::cin and std::endl
+#include <string>	// for std::string and std::getline
 #include "PhoneBook.hpp"
 
 /*
 ** main
 ** ----
-** Laço principal da agenda.
+** Main loop of the phonebook.
 **
-** - "PhoneBook phoneBook;" cria a agenda na PILHA (stack), sem "new":
-**   o construtor roda aqui e o destrutor roda sozinho quando main termina.
-** - A cada volta, pede um comando e lê a linha inteira com std::getline.
-** - Só três comandos são aceitos, com comparação exata (maiúsculas):
+** - "PhoneBook phoneBook;" creates the phonebook on the STACK, without
+**   "new": the constructor runs here and the destructor runs automatically
+**   when main returns.
+** - On each iteration, asks for a command and reads the whole line with
+**   std::getline.
+** - Only three commands are accepted, with an exact (uppercase) match:
 **     ADD    -> phoneBook.addContact()
 **     SEARCH -> phoneBook.searchContact()
-**     EXIT   -> sai do laço
-**   Qualquer outra coisa é simplesmente ignorada e o prompt aparece de novo.
-** - Comparar std::string com "==" funciona porque a classe std::string
-**   sobrecarrega o operador == (em C teríamos que usar strcmp).
-** - Se a leitura falhar (Ctrl+D / EOF), ou se addContact/searchContact
-**   retornarem false pelo mesmo motivo, o programa encerra em vez de ficar
-**   em loop infinito.
+**     EXIT   -> leaves the loop
+**   Anything else is simply ignored and the prompt shows up again.
+** - Comparing a std::string with "==" works because std::string overloads
+**   the == operator (in C we would have to use strcmp).
+** - If reading fails (Ctrl+D / EOF), or if addContact/searchContact return
+**   false for the same reason, the program exits instead of looping forever.
 */
 int	main(void)
 {

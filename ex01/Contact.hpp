@@ -3,25 +3,26 @@
 
 /*
 ** Include guard (#ifndef / #define / #endif):
-** impede que este cabeçalho seja incluído duas vezes na mesma unidade de
-** compilação (o que causaria "redefinição da classe Contact"). O subject
-** exige isso: nota 0 sem as proteções.
+** prevents this header from being included twice in the same translation
+** unit (which would cause a "redefinition of class Contact" error). The
+** subject requires it: grade 0 without include guards.
 **
-** O cabeçalho também inclui TUDO de que precisa (<string>), para poder ser
-** usado sozinho, sem depender de outro include vir antes.
+** The header also includes EVERYTHING it needs (<string>), so it can be
+** used on its own, without depending on another include coming first.
 */
 # include <string>
 
 /*
-** Classe Contact
-** --------------
-** Representa UM contato da agenda. Guarda os 5 campos pedidos pelo subject.
+** Contact class
+** -------------
+** Represents ONE phonebook contact. Holds the 5 fields required by the
+** subject.
 **
-** - Os atributos são "private": só a própria classe mexe neles diretamente.
-**   Quem está de fora (ex.: PhoneBook) precisa usar os métodos públicos
-**   (getters/setters). Isso é ENCAPSULAMENTO.
-** - O prefixo "_" nos atributos é só uma convenção para diferenciar
-**   atributos de variáveis locais/parâmetros.
+** - The attributes are "private": only the class itself touches them
+**   directly. Outside code (e.g. PhoneBook) must use the public methods
+**   (getters/setters). This is ENCAPSULATION.
+** - The "_" prefix on attributes is just a convention to tell attributes
+**   apart from local variables/parameters.
 */
 class Contact
 {
@@ -29,14 +30,14 @@ public:
 	Contact(void);
 	~Contact(void);
 
-	/* Setters: gravam um valor em cada campo */
+	/* Setters: store a value in each field */
 	void				setFirstName(std::string const &value);
 	void				setLastName(std::string const &value);
 	void				setNickname(std::string const &value);
 	void				setPhoneNumber(std::string const &value);
 	void				setDarkestSecret(std::string const &value);
 
-	/* Getters: devolvem o valor de cada campo (somente leitura) */
+	/* Getters: return the value of each field (read-only) */
 	std::string const	&getFirstName(void) const;
 	std::string const	&getLastName(void) const;
 	std::string const	&getNickname(void) const;

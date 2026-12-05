@@ -1,49 +1,50 @@
 #include "PhoneBook.hpp"
-#include <iostream>	// para usar std::cout, std::cin e std::endl
-#include <iomanip>	// para usar std::setw e std::right (formatação da tabela)
-#include <cctype>	// para usar std::isspace, std::isdigit e std::iscntrl
+#include <iostream>	// for std::cout, std::cin and std::endl
+#include <iomanip>	// for std::setw and std::right (table formatting)
+#include <cctype>	// for std::isspace, std::isdigit and std::iscntrl
 
 /*
-** Construtor
-** ----------
-** Usa uma LISTA DE INICIALIZAÇÃO (": _count(0), _nextIndex(0)").
-** Ela inicializa os atributos no momento em que são criados, em vez de
-** criar e depois atribuir dentro das chaves. É a forma recomendada em C++.
+** Constructor
+** -----------
+** Uses an INITIALIZATION LIST (": _count(0), _nextIndex(0)").
+** It initializes the attributes at the moment they are created, instead
+** of creating them and then assigning inside the braces. This is the
+** recommended way in C++.
 **
-** A agenda começa vazia: 0 contatos, e o próximo será gravado na posição 0.
-** O array _contacts é construído automaticamente (8 x Contact::Contact()).
+** The phonebook starts empty: 0 contacts, and the next one goes to slot 0.
+** The _contacts array is built automatically (8 x Contact::Contact()).
 */
 PhoneBook::PhoneBook(void) : _count(0), _nextIndex(0)
 {
 }
 
 /*
-** Destrutor
-** ---------
-** Nada para liberar (sem "new"). Ao destruir a PhoneBook, os 8 Contacts do
-** array são destruídos automaticamente. "Os contatos são perdidos para
-** sempre!", como diz o subject.
+** Destructor
+** ----------
+** Nothing to free (no "new"). When the PhoneBook is destroyed, the 8
+** Contacts in the array are destroyed automatically. "The contacts are
+** lost forever!", as the subject says.
 */
 PhoneBook::~PhoneBook(void)
 {
 }
 
 /*
-** _readLine (privada, static)
+** _readLine (private, static)
 ** ---------------------------
-** Mostra "prompt" e lê UMA linha inteira do teclado para "out".
+** Shows "prompt" and reads ONE whole line from the keyboard into "out".
 **
-** - Usamos std::getline em vez de "std::cin >> x" porque o >> para no
-**   primeiro espaço: "Maria Clara" viraria só "Maria". O getline lê a
-**   linha toda, incluindo espaços.
-** - "out" é passado por REFERÊNCIA NÃO-const: é assim que a função devolve
-**   a string lida para quem chamou.
-** - Retorna false se a leitura falhar (EOF: usuário apertou Ctrl+D, ou a
-**   entrada veio de um arquivo que acabou). Sem esse tratamento o programa
-**   entraria em loop infinito, porque std::cin fica em estado de erro e
-**   todo getline seguinte falha na hora.
-** - "static" em um método = ele não usa nenhum atributo do objeto (não tem
-**   "this"); pertence à classe, não a uma instância.
+** - We use std::getline instead of "std::cin >> x" because >> stops at the
+**   first whitespace: "Mary Jane" would become just "Mary". getline reads
+**   the whole line, spaces included.
+** - "out" is passed by NON-const REFERENCE: that is how the function hands
+**   the string it read back to the caller.
+** - Returns false if reading fails (EOF: the user pressed Ctrl+D, or the
+**   input came from a file that ended). Without this the program would
+**   loop forever, because std::cin stays in an error state and every
+**   following getline fails immediately.
+** - "static" on a method = it does not use any attribute of the object (it
+**   has no "this"); it belongs to the class, not to an instance.
 */
 bool	PhoneBook::_readLine(std::string const &prompt, std::string &out)
 {
@@ -57,14 +58,14 @@ bool	PhoneBook::_readLine(std::string const &prompt, std::string &out)
 }
 
 /*
-** _isBlank (privada, static)
+** _isBlank (private, static)
 ** --------------------------
-** Retorna true se a string estiver vazia OU tiver apenas espaços em branco
-** (espaço, tab...). O subject diz que um contato não pode ter campos
-** vazios, e um campo "   " é, na prática, vazio.
+** Returns true if the string is empty OR contains only whitespace (space,
+** tab...). The subject says a saved contact can't have empty fields, and a
+** field like "   " is, in practice, empty.
 **
-** O cast para unsigned char evita comportamento indefinido em std::isspace
-** com caracteres negativos (acentos em UTF-8).
+** The cast to unsigned char avoids undefined behavior in std::isspace with
+** negative characters (accents in UTF-8).
 */
 bool	PhoneBook::_isBlank(std::string const &str)
 {
@@ -77,11 +78,11 @@ bool	PhoneBook::_isBlank(std::string const &str)
 }
 
 /*
-** _hasControlChars (privada, static)
+** _hasControlChars (private, static)
 ** ----------------------------------
-** Retorna true se a string tiver caracteres de controle (tab, ESC, etc.).
-** Eles bagunçariam a tabela do SEARCH (um tab, por exemplo, "pula" várias
-** colunas na tela e quebra o alinhamento de 10 caracteres).
+** Returns true if the string contains control characters (tab, ESC, etc.).
+** They would mess up the SEARCH table (a tab, for example, "jumps" several
+** columns on screen and breaks the 10-character alignment).
 */
 bool	PhoneBook::_hasControlChars(std::string const &str)
 {
@@ -94,13 +95,13 @@ bool	PhoneBook::_hasControlChars(std::string const &str)
 }
 
 /*
-** _readField (privada, static)
+** _readField (private, static)
 ** ----------------------------
-** Pede um campo do contato e REPETE a pergunta até o usuário digitar algo
-** válido (não vazio e sem caracteres de controle).
+** Asks for one contact field and REPEATS the question until the user types
+** something valid (not empty and without control characters).
 **
-** Retorna false apenas em EOF (repassando o resultado de _readLine), para
-** que addContact possa abortar e o programa encerrar.
+** Returns false only on EOF (passing on _readLine's result), so that
+** addContact can abort and the program can exit.
 */
 bool	PhoneBook::_readField(std::string const &prompt, std::string &out)
 {
@@ -118,11 +119,12 @@ bool	PhoneBook::_readField(std::string const &prompt, std::string &out)
 }
 
 /*
-** _isValidPhone (privada, static)
+** _isValidPhone (private, static)
 ** -------------------------------
-** Validação extra (o subject não exige, mas é um "comportamento relevante"):
-** um telefone aceito tem apenas dígitos, podendo começar com '+'
-** (ex.: "11987654321" ou "+5511987654321"). Precisa ter pelo menos 1 dígito.
+** Extra validation (not required by the subject, but a "relevant
+** behavior"): an accepted phone number has digits only, optionally
+** starting with '+' (e.g. "11987654321" or "+5511987654321"). It must have
+** at least 1 digit.
 */
 bool	PhoneBook::_isValidPhone(std::string const &str)
 {
@@ -141,23 +143,23 @@ bool	PhoneBook::_isValidPhone(std::string const &str)
 }
 
 /*
-** addContact (pública) — comando ADD
-** ----------------------------------
-** Pede os 5 campos, um por vez, e salva o novo contato.
+** addContact (public) — ADD command
+** ---------------------------------
+** Asks for the 5 fields, one at a time, and saves the new contact.
 **
-** Detalhes importantes:
-** 1) Os valores são lidos primeiro para variáveis LOCAIS. Só depois que os
-**    5 campos estiverem válidos é que gravamos no array. Assim, se o usuário
-**    der Ctrl+D no meio, nenhum contato "pela metade" fica salvo.
-** 2) Buffer circular: _nextIndex indica onde gravar. Depois de gravar,
-**    avança com "% MAX_CONTACTS" (resto da divisão por 8), ou seja,
-**    0,1,2,...,7,0,1,... Quando a agenda está cheia, a posição apontada por
-**    _nextIndex é justamente a do contato MAIS ANTIGO — exatamente o que o
-**    subject pede para substituir no 9º ADD.
-** 3) _count cresce até 8 e para; ele diz quantas posições são válidas para
-**    o SEARCH mostrar.
-** 4) "Contact &contact = ..." é uma referência: mexemos direto no elemento
-**    do array, sem copiar.
+** Important details:
+** 1) The values are first read into LOCAL variables. Only after all 5
+**    fields are valid do we write them into the array. This way, if the
+**    user presses Ctrl+D halfway through, no "half" contact is saved.
+** 2) Circular buffer: _nextIndex says where to write. After writing, it
+**    advances with "% MAX_CONTACTS" (remainder of division by 8), i.e.
+**    0,1,2,...,7,0,1,... When the phonebook is full, the slot pointed to by
+**    _nextIndex is exactly the OLDEST contact — which is what the subject
+**    asks to replace on the 9th ADD.
+** 3) _count grows up to 8 and stops; it tells SEARCH how many slots are
+**    valid to display.
+** 4) "Contact &contact = ..." is a reference: we work directly on the
+**    array element, without copying it.
 */
 bool	PhoneBook::addContact(void)
 {
@@ -198,13 +200,13 @@ bool	PhoneBook::addContact(void)
 }
 
 /*
-** _formatColumn (privada, static)
+** _formatColumn (private, static)
 ** -------------------------------
-** Prepara um texto para caber numa coluna de 10 caracteres:
-** - se tiver MAIS de 10, pega os 9 primeiros e coloca '.' no lugar do 10º
-**   (ex.: "Alexandrina" -> "Alexandri.");
-** - se tiver 10 ou menos, devolve igual. O alinhamento à direita é feito
-**   depois com std::setw, na hora de imprimir.
+** Prepares a text to fit in a 10-character column:
+** - if it is LONGER than 10, keep the first 9 characters and put '.' in
+**   place of the 10th (e.g. "Alexandrina" -> "Alexandri.");
+** - if it is 10 or shorter, return it unchanged. Right alignment is done
+**   later with std::setw, at print time.
 */
 std::string	PhoneBook::_formatColumn(std::string const &str)
 {
@@ -214,17 +216,18 @@ std::string	PhoneBook::_formatColumn(std::string const &str)
 }
 
 /*
-** _printTable (privada, const)
+** _printTable (private, const)
 ** ----------------------------
-** Imprime a lista de contatos em 4 colunas: índice, primeiro nome,
-** sobrenome e apelido. Cada coluna tem 10 caracteres, alinhada à direita,
-** separadas por '|'.
+** Prints the contact list in 4 columns: index, first name, last name and
+** nickname. Each column is 10 characters wide, right-aligned, separated
+** by '|'.
 **
-** - std::setw(10) (de <iomanip>) define a largura SÓ do próximo item
-**   impresso; por isso aparece antes de cada coluna.
-** - std::right alinha à direita (preenche com espaços à esquerda). Ele é
-**   "persistente": fica valendo até ser trocado.
-** - O método é const porque só LÊ os contatos, não altera nada.
+** - std::setw(10) (from <iomanip>) sets the width of the NEXT printed item
+**   ONLY; that is why it appears before each column.
+** - std::right aligns to the right (pads with spaces on the left). It is
+**   "sticky": it stays in effect until changed.
+** - The method is const because it only READS the contacts, it changes
+**   nothing.
 */
 void	PhoneBook::_printTable(void) const
 {
@@ -244,10 +247,10 @@ void	PhoneBook::_printTable(void) const
 }
 
 /*
-** _printContact (privada, const)
+** _printContact (private, const)
 ** ------------------------------
-** Mostra TODAS as informações de um contato, um campo por linha (aqui sem
-** truncar: o usuário vê o texto completo).
+** Shows ALL the information of one contact, one field per line (no
+** truncation here: the user sees the full text).
 */
 void	PhoneBook::_printContact(int index) const
 {
@@ -261,23 +264,24 @@ void	PhoneBook::_printContact(int index) const
 }
 
 /*
-** searchContact (pública, const) — comando SEARCH
-** -----------------------------------------------
-** 1) Se a agenda estiver vazia, avisa e volta ao menu.
-** 2) Mostra a tabela resumida.
-** 3) Pede um índice. Como são no máximo 8 contatos, um índice válido é
-**    SEMPRE um único dígito entre 0 e _count - 1. Então basta checar:
-**    - a entrada tem exatamente 1 caractere;
-**    - esse caractere é um dígito;
-**    - o valor (caractere - '0') é menor que _count.
-**    Isso já rejeita "", "abc", "-1", "12", " 3", "9" etc. sem precisar
-**    converter string -> número.
-**    ("input[0] - '0'" funciona porque os dígitos são consecutivos na
-**    tabela ASCII: '3' - '0' == 3.)
-** 4) Índice inválido -> mensagem de erro e volta ao menu (é o
-**    "comportamento relevante" que escolhemos).
+** searchContact (public, const) — SEARCH command
+** ----------------------------------------------
+** 1) If the phonebook is empty, say so and go back to the menu.
+** 2) Show the summary table.
+** 3) Ask for an index. Since there are at most 8 contacts, a valid index
+**    is ALWAYS a single digit between 0 and _count - 1. So it is enough
+**    to check that:
+**    - the input has exactly 1 character;
+**    - that character is a digit;
+**    - its value (character - '0') is less than _count.
+**    This already rejects "", "abc", "-1", "12", " 3", "9", etc. without
+**    converting a string to a number.
+**    ("input[0] - '0'" works because digits are consecutive in the ASCII
+**    table: '3' - '0' == 3.)
+** 4) Invalid index -> error message and back to the menu (this is the
+**    "relevant behavior" we chose).
 **
-** É const: pesquisar não altera a agenda.
+** It is const: searching does not change the phonebook.
 */
 bool	PhoneBook::searchContact(void) const
 {

@@ -10,28 +10,27 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <iostream>	// para usar std::cout e std::endl
-#include <string>	// para usar std::string
-#include <cctype>	// para usar std::toupper
+#include <iostream>	// for std::cout and std::endl
+#include <string>	// for std::string
+#include <cctype>	// for std::toupper
 
 /*
 ** printUpper
 ** ----------
-** Recebe uma string e escreve cada caractere dela na saída padrão já
-** convertido para MAIÚSCULO.
+** Takes a string and writes each of its characters to standard output,
+** converted to UPPERCASE.
 **
-** - "static" aqui significa que a função só existe dentro deste arquivo
-**   (ligação interna). Ninguém de fora precisa dela.
-** - O parâmetro é "std::string const &": uma REFERÊNCIA constante. Referência
-**   evita copiar a string inteira (seria lento com textos grandes) e "const"
-**   garante que a função não vai alterar o texto original.
-** - std::toupper espera um valor que caiba em "unsigned char" (ou EOF). Se
-**   passarmos um char negativo (ex.: letras acentuadas em UTF-8), o
-**   comportamento é indefinido. Por isso fazemos o cast para unsigned char
-**   antes, e depois voltamos para char para imprimir como caractere (e não
-**   como número).
-** - static_cast<> é o jeito "C++" de converter tipos: é explícito e o
-**   compilador verifica se a conversão faz sentido (diferente do cast de C).
+** - "static" here means the function only exists inside this file
+**   (internal linkage). Nothing outside needs it.
+** - The parameter is "std::string const &": a CONST REFERENCE. A reference
+**   avoids copying the whole string (slow for large texts) and "const"
+**   guarantees the function will not modify the original text.
+** - std::toupper expects a value that fits in an "unsigned char" (or EOF).
+**   Passing a negative char (e.g. accented letters in UTF-8) is undefined
+**   behavior. That is why we cast to unsigned char first, and then back to
+**   char so it is printed as a character (and not as a number).
+** - static_cast<> is the "C++ way" of converting types: it is explicit and
+**   the compiler checks that the conversion makes sense (unlike a C cast).
 */
 static void	printUpper(std::string const &str)
 {
@@ -42,20 +41,20 @@ static void	printUpper(std::string const &str)
 /*
 ** main
 ** ----
-** Ponto de entrada do programa.
+** Program entry point.
 **
-** - argc = quantidade de argumentos (inclui o nome do programa em argv[0]).
-** - argv = vetor de strings em estilo C com os argumentos.
+** - argc = number of arguments (includes the program name in argv[0]).
+** - argv = array of C-style strings with the arguments.
 **
-** Comportamento exigido pelo subject:
-** 1) Sem argumentos (argc < 2): imprime a mensagem de "microfonia".
-** 2) Com argumentos: imprime todos eles em maiúsculo, um colado no outro
-**    (SEM espaço extra entre eles — repare no exemplo do subject: os espaços
-**    que aparecem na saída já estavam DENTRO dos argumentos, como em " ! ").
-** 3) No final, sempre uma quebra de linha (std::endl também faz flush).
+** Behavior required by the subject:
+** 1) No arguments (argc < 2): print the "feedback noise" message.
+** 2) With arguments: print all of them in uppercase, one right after the
+**    other (NO extra space between them — look at the subject's example:
+**    the spaces in the output were already INSIDE the arguments, as in " ! ").
+** 3) At the end, always a newline (std::endl also flushes the stream).
 **
-** Cada argv[i] (char *) é convertido para std::string antes de ser passado
-** para printUpper: isso é "resolver de maneira C++", como pede o subject.
+** Each argv[i] (char *) is converted to a std::string before being passed
+** to printUpper: this is "solving it the C++ way", as the subject asks.
 */
 int	main(int argc, char **argv)
 {

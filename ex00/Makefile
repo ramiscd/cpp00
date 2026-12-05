@@ -1,36 +1,36 @@
-# Nome do executável final
+# Name of the final executable
 NAME		= megaphone
 
-# Compilador e flags exigidos pelo subject
+# Compiler and flags required by the subject
 CXX			= c++
 CXXFLAGS	= -Wall -Wextra -Werror -std=c++98
 
-# Arquivos-fonte e seus objetos (.cpp -> .o)
+# Source files and their objects (.cpp -> .o)
 SRCS		= megaphone.cpp
 OBJS		= $(SRCS:.cpp=.o)
 
-# Regra padrão: rodar "make" sozinho constrói o executável
+# Default rule: running "make" alone builds the executable
 all: $(NAME)
 
-# Liga (link) os objetos e gera o executável.
-# Só roda de novo se algum .o mudar (evita "relink" desnecessário).
+# Links the objects and produces the executable.
+# Only runs again if some .o changed (avoids unnecessary relinking).
 $(NAME): $(OBJS)
 	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
 
-# Compila cada .cpp em um .o
+# Compiles each .cpp into a .o
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-# Remove os objetos
+# Removes the objects
 clean:
 	rm -f $(OBJS)
 
-# Remove os objetos e o executável
+# Removes the objects and the executable
 fclean: clean
 	rm -f $(NAME)
 
-# Recompila tudo do zero
+# Rebuilds everything from scratch
 re: fclean all
 
-# Diz ao make que essas regras não são nomes de arquivos
+# Tells make these rules are not file names
 .PHONY: all clean fclean re

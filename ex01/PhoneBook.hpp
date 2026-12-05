@@ -5,21 +5,21 @@
 # include "Contact.hpp"
 
 /*
-** Classe PhoneBook
-** ----------------
-** A agenda propriamente dita. Guarda até 8 contatos em um array FIXO
-** (alocação dinâmica é proibida no exercício: nada de new/malloc).
+** PhoneBook class
+** ---------------
+** The phonebook itself. Stores up to 8 contacts in a FIXED array
+** (dynamic allocation is forbidden in this exercise: no new/malloc).
 **
-** Público (o que o main usa):
-**   - addContact()    -> comando ADD
-**   - searchContact() -> comando SEARCH
+** Public (what main uses):
+**   - addContact()    -> ADD command
+**   - searchContact() -> SEARCH command
 **
-** Privado (detalhes internos que só a própria classe usa):
-**   - o array de contatos e os contadores;
-**   - funções auxiliares de leitura, validação e formatação.
+** Private (internal details only the class itself uses):
+**   - the contacts array and the counters;
+**   - helper functions for reading, validating and formatting.
 **
-** Ambos os métodos públicos retornam bool: "false" significa que a entrada
-** padrão acabou (o usuário apertou Ctrl+D / EOF) e o programa deve encerrar.
+** Both public methods return bool: "false" means standard input has ended
+** (the user pressed Ctrl+D / EOF) and the program should exit.
 */
 class PhoneBook
 {
@@ -32,16 +32,16 @@ public:
 
 private:
 	/*
-	** "static const int" de tipo inteiro pode ser inicializado direto na
-	** classe (permitido em C++98) e pode ser usado como tamanho de array.
-	** É uma constante única compartilhada pela classe inteira.
+	** An integral "static const int" can be initialized directly inside the
+	** class (allowed in C++98) and can be used as an array size.
+	** It is a single constant shared by the whole class.
 	*/
 	static const int	MAX_CONTACTS = 8;
 	static const int	COLUMN_WIDTH = 10;
 
 	Contact				_contacts[MAX_CONTACTS];
-	int					_count;		// quantos contatos estão salvos (0..8)
-	int					_nextIndex;	// posição onde o próximo ADD vai gravar
+	int					_count;		// how many contacts are stored (0..8)
+	int					_nextIndex;	// slot where the next ADD will write
 
 	static bool			_readLine(std::string const &prompt, std::string &out);
 	static bool			_readField(std::string const &prompt, std::string &out);

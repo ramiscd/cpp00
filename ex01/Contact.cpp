@@ -1,25 +1,25 @@
 #include "Contact.hpp"
 
 /*
-** Construtor padrão
-** -----------------
-** É chamado automaticamente quando um Contact é criado. Como a PhoneBook
-** tem um array "Contact _contacts[8]", este construtor roda 8 vezes quando
-** a agenda nasce.
+** Default constructor
+** -------------------
+** Called automatically when a Contact is created. Since PhoneBook has an
+** array "Contact _contacts[8]", this constructor runs 8 times when the
+** phonebook is created.
 **
-** Não precisamos fazer nada: cada std::string já se inicializa sozinha
-** como string vazia (o construtor de std::string cuida disso).
+** Nothing to do here: each std::string already initializes itself as an
+** empty string (std::string's own constructor takes care of that).
 */
 Contact::Contact(void)
 {
 }
 
 /*
-** Destrutor
-** ---------
-** É chamado automaticamente quando o Contact deixa de existir (fim do
-** escopo / quando a PhoneBook é destruída). Não alocamos nada com "new",
-** então não há nada para liberar: as std::string se liberam sozinhas.
+** Destructor
+** ----------
+** Called automatically when the Contact stops existing (end of scope /
+** when the PhoneBook is destroyed). Nothing was allocated with "new", so
+** there is nothing to free: the std::strings clean up after themselves.
 */
 Contact::~Contact(void)
 {
@@ -28,12 +28,13 @@ Contact::~Contact(void)
 /*
 ** Setters
 ** -------
-** Cada setter recebe o novo valor por REFERÊNCIA CONSTANTE
-** (std::string const &): não copia a string na chamada e promete não
-** alterá-la. Dentro, fazemos a cópia para o atributo privado.
+** Each setter receives the new value by CONST REFERENCE
+** (std::string const &): the string is not copied on the call and the
+** function promises not to modify it. Inside, we copy it into the private
+** attribute.
 **
-** A validação (campo vazio, telefone válido...) é feita ANTES, na
-** PhoneBook, que é quem conversa com o usuário.
+** Validation (empty field, valid phone number...) is done BEFORE, in
+** PhoneBook, which is the class that talks to the user.
 */
 void	Contact::setFirstName(std::string const &value)
 {
@@ -63,15 +64,15 @@ void	Contact::setDarkestSecret(std::string const &value)
 /*
 ** Getters
 ** -------
-** Devolvem uma REFERÊNCIA CONSTANTE para o atributo:
-** - referência: não faz cópia da string (mais eficiente);
-** - const no retorno: quem recebe não consegue alterar o atributo por ela,
-**   então o encapsulamento continua protegido.
+** Return a CONST REFERENCE to the attribute:
+** - reference: no copy of the string is made (more efficient);
+** - const return: the caller cannot modify the attribute through it, so
+**   encapsulation stays protected.
 **
-** O "const" DEPOIS dos parênteses marca o método como "const member
-** function": ele promete não modificar o objeto. Isso permite chamá-lo em
-** objetos const — por exemplo dentro de PhoneBook::searchContact(), que
-** também é const.
+** The "const" AFTER the parentheses marks the method as a "const member
+** function": it promises not to modify the object. This allows calling it
+** on const objects — for example inside PhoneBook::searchContact(), which
+** is also const.
 */
 std::string const	&Contact::getFirstName(void) const
 {
