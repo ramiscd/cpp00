@@ -1,7 +1,7 @@
 #include "PhoneBook.hpp"
-#include <iostream>	// std::cout, std::cin, std::endl
-#include <iomanip>	// std::setw, std::right
-#include <cctype>	// std::isspace, std::isdigit, std::iscntrl
+#include <iostream>	// para usar std::cout, std::cin e std::endl
+#include <iomanip>	// para usar std::setw e std::right (formatação da tabela)
+#include <cctype>	// para usar std::isspace, std::isdigit e std::iscntrl
 
 /*
 ** Construtor

@@ -1,5 +1,5 @@
-#include <iostream>	// std::cout, std::cin, std::endl
-#include <string>	// std::string, std::getline
+#include <iostream>	// para usar std::cout, std::cin e std::endl
+#include <string>	// para usar std::string e std::getline
 #include "PhoneBook.hpp"
 
 /*

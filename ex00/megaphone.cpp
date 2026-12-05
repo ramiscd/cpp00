@@ -10,9 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <iostream>	// std::cout, std::endl
-#include <string>	// std::string
-#include <cctype>	// std::toupper
+#include <iostream>	// para usar std::cout e std::endl
+#include <string>	// para usar std::string
+#include <cctype>	// para usar std::toupper
 
 /*
 ** printUpper
